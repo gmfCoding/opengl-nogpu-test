@@ -1,11 +1,20 @@
-CC      = gcc
-CFLAGS  = -O2 -Wall -Wextra
-LIBS    = -lOSMesa -lGLU -lGL -lpng -lm
+CC     = gcc
+CFLAGS = -O2 -Wall -Wextra -std=gnu11
 
-cube: cube.c
-	$(CC) $(CFLAGS) -o cube cube.c $(LIBS)
+SRCS   = cube.c server.c
+OBJS   = $(SRCS:.c=.o)
+LIBS   = -lOSMesa -lGLU -lGL -ljpeg -lpthread -lm
+
+cube: $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+
+cube.o:   cube.c   server.h
+server.o: server.c server.h
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c -o $@ $<
 
 clean:
-	rm -f cube cube.png
+	rm -f cube cube.png $(OBJS)
 
 .PHONY: clean
